@@ -1,0 +1,86 @@
+---
+const stats = [
+  { numero: '3,200', unidad: 'ha', label: 'Área protegida total', icon: '🌍', color: 'text-forest-500' },
+  { numero: '50K', unidad: '+', label: 'Árboles plantados', icon: '🌱', color: 'text-green-500' },
+  { numero: '1,200', unidad: '', label: 'Voluntarios activos', icon: '🤝', color: 'text-blue-500' },
+  { numero: '240', unidad: '+', label: 'Especies documentadas', icon: '🦜', color: 'text-amber-500' },
+  { numero: '12', unidad: '', label: 'Escuelas vinculadas', icon: '📚', color: 'text-purple-500' },
+  { numero: '80%', unidad: '', label: 'Meta de reforestación', icon: '🎯', color: 'text-red-500' },
+];
+
+const metas = [
+  { meta: '3,000 ha restauradas', progreso: 27, label: '800 ha completadas' },
+  { meta: '100,000 árboles', progreso: 50, label: '50,000 plantados' },
+  { meta: '5,000 voluntarios', progreso: 24, label: '1,200 activos' },
+];
+
+const reconocimientos = [
+  '🏆 Premio Nacional de Conservación 2022',
+  '🌿 Certificación RAMSAR — Humedal protegido',
+  '📜 Declaración patrimonial — Ministerio de Cultura',
+  '🌍 Red Global de Reservas de Biosfera — UNESCO',
+];
+---
+
+<section id="impacto" class="py-24 md:py-32 bg-stone-900">
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+      <span class="font-body text-forest-400 text-sm font-medium uppercase tracking-widest">Datos e Impacto</span>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-white mt-3 mb-6 leading-tight">
+        Los números hablan<br/>por sí solos
+      </h2>
+      <p class="font-body text-white/50 text-lg leading-relaxed">
+        Cada cifra representa trabajo colectivo, dedicación comunitaria y la esperanza 
+        de un ecosistema que se recupera.
+      </p>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-20">
+      {stats.map((s, i) => (
+        <div class={`reveal reveal-delay-${(i % 3) + 1} bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 text-center hover:bg-white/10 transition-colors`}>
+          <div class="text-3xl mb-3">{s.icon}</div>
+          <div class={`font-display text-4xl md:text-5xl font-black ${s.color}`}>
+            {s.numero}<span class="text-2xl">{s.unidad}</span>
+          </div>
+          <div class="font-body text-white/50 text-sm mt-2">{s.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Progress bars -->
+    <div class="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 mb-16 reveal">
+      <h3 class="font-display text-2xl font-bold text-white mb-8">Metas 2030</h3>
+      <div class="space-y-8">
+        {metas.map((m, i) => (
+          <div class={`reveal reveal-delay-${i+1}`}>
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-body text-white/80 font-medium">{m.meta}</span>
+              <span class="font-display text-forest-400 font-bold">{m.progreso}%</span>
+            </div>
+            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+              <div 
+                class="h-full bg-gradient-to-r from-forest-600 to-forest-400 rounded-full transition-all duration-1000"
+                style={`width: ${m.progreso}%`}
+              ></div>
+            </div>
+            <div class="font-body text-white/40 text-xs mt-1">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Reconocimientos -->
+    <div class="reveal">
+      <h3 class="font-display text-2xl font-bold text-white mb-8 text-center">Reconocimientos</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {reconocimientos.map((r) => (
+          <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-4">
+            <span class="font-body text-white/80 text-sm">{r}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

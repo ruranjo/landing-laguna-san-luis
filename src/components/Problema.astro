@@ -1,0 +1,113 @@
+---
+const problemas = [
+  {
+    icon: '🌲',
+    title: 'Deforestación',
+    stat: '4.7M ha',
+    statLabel: 'perdidas anualmente',
+    desc: 'La tala indiscriminada destruye ecosistemas completos, eliminando el hábitat de miles de especies y agravando el cambio climático.',
+    color: 'from-amber-50 to-orange-50',
+    accent: 'border-amber-400',
+  },
+  {
+    icon: '💧',
+    title: 'Contaminación del Agua',
+    stat: '80%',
+    statLabel: 'sin tratamiento',
+    desc: 'Las aguas residuales industriales y domésticas afectan ríos, lagos y mares, poniendo en riesgo la biodiversidad acuática y la salud humana.',
+    color: 'from-blue-50 to-cyan-50',
+    accent: 'border-blue-400',
+  },
+  {
+    icon: '🦋',
+    title: 'Pérdida de Biodiversidad',
+    stat: '1M',
+    statLabel: 'especies amenazadas',
+    desc: 'La sexta extinción masiva está en marcha. La destrucción de hábitats y el cambio climático aceleran la desaparición de innumerables formas de vida.',
+    color: 'from-purple-50 to-violet-50',
+    accent: 'border-purple-400',
+  },
+];
+---
+
+<section id="problema" class="py-24 md:py-32 bg-cream">
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- Header -->
+    <div class="max-w-3xl mb-16 reveal">
+      <span class="font-body text-forest-600 text-sm font-medium uppercase tracking-widest">El problema</span>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-stone-900 mt-3 mb-6 leading-tight">
+        Una crisis que no<br/> podemos ignorar
+      </h2>
+      <p class="font-body text-stone-600 text-lg leading-relaxed">
+        Nuestros ecosistemas enfrentan amenazas sin precedentes. La acción colectiva e inmediata 
+        es la única respuesta posible ante una emergencia global que afecta a toda la cadena de vida 
+        en el planeta.
+      </p>
+    </div>
+
+    <!-- Problem cards -->
+    <div class="grid md:grid-cols-3 gap-8 mb-20">
+      {problemas.map((p, i) => (
+        <div class={`reveal reveal-delay-${i+1} rounded-2xl bg-gradient-to-br ${p.color} border-t-4 ${p.accent} p-8 shadow-sm hover:shadow-xl transition-shadow duration-300`}>
+          <div class="text-4xl mb-4">{p.icon}</div>
+          <h3 class="font-display text-2xl font-bold text-stone-900 mb-2">{p.title}</h3>
+          <div class="flex items-baseline gap-2 mb-4">
+            <span class="font-display text-4xl font-black text-stone-800">{p.stat}</span>
+            <span class="font-body text-stone-500 text-sm">{p.statLabel}</span>
+          </div>
+          <p class="font-body text-stone-600 text-sm leading-relaxed">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Antes / Después -->
+    <div class="reveal rounded-3xl overflow-hidden bg-stone-900 shadow-2xl">
+      <div class="grid md:grid-cols-2">
+        <!-- Antes -->
+        <div class="relative p-10 md:p-14">
+          <div class="absolute inset-0 bg-gradient-to-br from-red-950 to-stone-950 opacity-90"></div>
+          <div class="relative z-10">
+            <span class="font-body text-red-400 text-xs font-bold uppercase tracking-widest">Antes — 1980</span>
+            <h3 class="font-display text-3xl font-bold text-white mt-3 mb-4">Un bosque primario</h3>
+            <p class="font-body text-white/60 text-sm leading-relaxed">
+              Más de 3,200 hectáreas de bosque nativo, hogar de al menos 180 especies endémicas, 
+              fuentes de agua limpias y comunidades en armonía con su entorno natural.
+            </p>
+            <div class="mt-8 flex gap-6">
+              <div>
+                <div class="font-display text-2xl font-black text-red-300">3,200 ha</div>
+                <div class="text-white/40 text-xs mt-1">Cobertura forestal</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl font-black text-red-300">98%</div>
+                <div class="text-white/40 text-xs mt-1">Calidad del agua</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Después -->
+        <div class="relative p-10 md:p-14 border-t md:border-t-0 md:border-l border-forest-800/30">
+          <div class="absolute inset-0 bg-gradient-to-br from-forest-950 to-stone-950 opacity-90"></div>
+          <div class="relative z-10">
+            <span class="font-body text-forest-400 text-xs font-bold uppercase tracking-widest">Hoy — 2024</span>
+            <h3 class="font-display text-3xl font-bold text-white mt-3 mb-4">En proceso de restauración</h3>
+            <p class="font-body text-white/60 text-sm leading-relaxed">
+              Gracias al trabajo colectivo, hemos recuperado 800 hectáreas, replantado más de 50,000 
+              árboles nativos y restaurado dos cauces hídricos fundamentales para la región.
+            </p>
+            <div class="mt-8 flex gap-6">
+              <div>
+                <div class="font-display text-2xl font-black text-forest-300">+800 ha</div>
+                <div class="text-white/40 text-xs mt-1">Recuperadas</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl font-black text-forest-300">50k</div>
+                <div class="text-white/40 text-xs mt-1">Árboles plantados</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

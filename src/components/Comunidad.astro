@@ -1,0 +1,86 @@
+---
+const testimonios = [
+  {
+    nombre: 'María Condori',
+    rol: 'Agricultora local, 3ª generación',
+    texto: 'Mi abuela nos enseñó que la tierra no se posee, se cuida. Hoy enseñamos a los niños del pueblo lo mismo.',
+    avatar: 'MC',
+  },
+  {
+    nombre: 'Carlos Esteban',
+    rol: 'Guardaparque voluntario',
+    texto: 'En diez años de trabajo he visto cómo los loros de cabeza amarilla regresaron al valle. Eso no tiene precio.',
+    avatar: 'CE',
+  },
+  {
+    nombre: 'Sofía Rueda',
+    rol: 'Docente de biología',
+    texto: 'Llevamos a los estudiantes al bosque y ven con sus propios ojos por qué vale la pena luchar por esto.',
+    avatar: 'SR',
+  },
+];
+
+const tradiciones = [
+  { emoji: '🌱', titulo: 'Minga Ecológica', desc: 'Trabajo comunitario de reforestación cada primer domingo de mes.' },
+  { emoji: '🎨', titulo: 'Murales del Río', desc: 'Arte urbano que narra la historia ambiental del territorio.' },
+  { emoji: '🌽', titulo: 'Semillas Nativas', desc: 'Banco de germoplasma custodiado por familias campesinas.' },
+  { emoji: '🥁', titulo: 'Festival de la Tierra', desc: 'Celebración anual de la biodiversidad con música y saberes ancestrales.' },
+];
+---
+
+<section id="comunidad" class="py-24 md:py-32 bg-forest-950 noise">
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <span class="font-body text-forest-400 text-sm font-medium uppercase tracking-widest">Comunidad</span>
+      <h2 class="font-display text-4xl md:text-5xl font-black text-white mt-3 mb-6 leading-tight">
+        Las personas detrás<br/>del ecosistema
+      </h2>
+      <p class="font-body text-forest-200/60 text-lg leading-relaxed">
+        La conservación no es posible sin las comunidades que han habitado estos territorios 
+        por generaciones. Su conocimiento y compromiso son nuestro mayor activo.
+      </p>
+    </div>
+
+    <!-- Tradiciones grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+      {tradiciones.map((t, i) => (
+        <div class={`reveal reveal-delay-${i+1} group bg-forest-900/50 border border-forest-700/30 rounded-2xl p-6 hover:bg-forest-800/60 transition-all duration-300 hover:border-forest-500/50 hover:-translate-y-1 cursor-default`}>
+          <div class="text-3xl mb-4 group-hover:scale-110 transition-transform inline-block">{t.emoji}</div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">{t.titulo}</h3>
+          <p class="font-body text-forest-300/70 text-sm leading-relaxed">{t.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Testimonials -->
+    <div class="grid md:grid-cols-3 gap-8">
+      {testimonios.map((t, i) => (
+        <div class={`reveal reveal-delay-${i+1} bg-forest-900/40 border border-forest-700/20 rounded-2xl p-8 relative`}>
+          <!-- Quote mark -->
+          <div class="absolute top-6 right-8 font-display text-7xl text-forest-700/40 leading-none select-none">"</div>
+          <p class="font-body text-forest-100/80 text-base leading-relaxed mb-6 relative z-10">
+            "{t.texto}"
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-forest-600 flex items-center justify-center flex-shrink-0">
+              <span class="font-body text-white text-xs font-bold">{t.avatar}</span>
+            </div>
+            <div>
+              <div class="font-body text-white font-semibold text-sm">{t.nombre}</div>
+              <div class="font-body text-forest-400 text-xs">{t.rol}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA participación -->
+    <div class="mt-16 text-center reveal">
+      <a href="#participar" class="inline-flex items-center gap-3 bg-forest-500 hover:bg-forest-400 text-white font-medium px-8 py-4 rounded-full transition-all hover:shadow-xl hover:shadow-forest-500/30 hover:-translate-y-1">
+        Sé parte de la comunidad
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zM6 8a2 2 0 11-4 0 2 2 0 014 0zM1.49 15.326a.78.78 0 01-.358-.442 3 3 0 014.308-3.516 6.484 6.484 0 00-1.905 3.959c-.023.222-.014.442.025.654a4.97 4.97 0 01-2.07-.655zM16.44 15.98a4.97 4.97 0 002.07-.654.78.78 0 00.357-.442 3 3 0 00-4.308-3.517 6.484 6.484 0 011.907 3.96 2.32 2.32 0 01-.026.654zM18 8a2 2 0 11-4 0 2 2 0 014 0zM5.304 16.19a.844.844 0 01-.277-.71 5 5 0 019.947 0 .843.843 0 01-.277.71A6.975 6.975 0 0110 17a6.974 6.974 0 01-4.696-1.81z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

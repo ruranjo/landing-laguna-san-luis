@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = 'Ecosistema Vivo — Protegiendo nuestro entorno natural',
+  description = 'Iniciativa ambiental para la conservación, educación y participación ciudadana en la protección de nuestros ecosistemas.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="antialiased">
+    <slot />
+    <script>
+      // Intersection Observer for reveal animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('hidden');
+      });
+
+      // Sticky nav background
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav?.classList.add('bg-forest-900/95', 'backdrop-blur-sm', 'shadow-lg');
+          nav?.classList.remove('bg-transparent');
+        } else {
+          nav?.classList.remove('bg-forest-900/95', 'backdrop-blur-sm', 'shadow-lg');
+          nav?.classList.add('bg-transparent');
+        }
+      });
+
+      // Gallery filter
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = (btn as HTMLElement).dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach(b => {
+            b.classList.remove('bg-forest-600', 'text-white');
+            b.classList.add('text-forest-700');
+          });
+          btn.classList.add('bg-forest-600', 'text-white');
+          btn.classList.remove('text-forest-700');
+
+          document.querySelectorAll('[data-category]').forEach(item => {
+            const el = item as HTMLElement;
+            if (filter === 'all' || el.dataset.category === filter) {
+              el.style.display = 'block';
+            } else {
+              el.style.display = 'none';
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+---
+const especies = [
+  {
+    nombre: 'Loro de Cabeza Amarilla',
+    cientifico: 'Amazona oratrix',
+    estado: 'En Peligro',
+    estadoColor: 'bg-red-100 text-red-700',
+    tipo: 'Endémica',
+    desc: 'Especie emblemática del valle, fue localmente extinta y reintroducida en 2015. Hoy nidifica en el bosque restaurado.',
+    emoji: '🦜',
+    color: 'from-emerald-50 to-green-50',
+  },
+  {
+    nombre: 'Colibrí Cola de Raqueta',
+    cientifico: 'Ocreatus underwoodii',
+    estado: 'Vulnerable',
+    estadoColor: 'bg-amber-100 text-amber-700',
+    tipo: 'Migratoria',
+    desc: 'Visitante estacional que llega cada octubre. Su presencia indica la recuperación de plantas nectaríferas.',
+    emoji: '✨',
+    color: 'from-cyan-50 to-blue-50',
+  },
+  {
+    nombre: 'Águila Harpía',
+    cientifico: 'Harpia harpyja',
+    estado: 'Vulnerable',
+    estadoColor: 'bg-amber-100 text-amber-700',
+    tipo: 'Endémica',
+    desc: 'La reina del bosque tropical. Su retorno al territorio en 2021 fue celebrado como un hito de recuperación ecológica.',
+    emoji: '🦅',
+    color: 'from-slate-50 to-stone-50',
+  },
+  {
+    nombre: 'Quetzal Resplandeciente',
+    cientifico: 'Pharomachrus mocinno',
+    estado: 'Casi Amenazado',
+    estadoColor: 'bg-yellow-100 text-yellow-700',
+    tipo: 'Endémica',
+    desc: 'Símbolo sagrado de las culturas mesoamericanas. Dependiente de los aguacatillos silvestres para su alimentación.',
+    emoji: '🌈',
+    color: 'from-teal-50 to-emerald-50',
+  },
+  {
+    nombre: 'Tucán Pico Iris',
+    cientifico: 'Ramphastos sulfuratus',
+    estado: 'Preocupación Menor',
+    estadoColor: 'bg-green-100 text-green-700',
+    tipo: 'Residente',
+    desc: 'Dispersor de semillas clave para la regeneración del bosque. Especie bioindicadora de ecosistemas saludables.',
+    emoji: '🎨',
+    color: 'from-orange-50 to-amber-50',
+  },
+  {
+    nombre: 'Rana Dardo Venenosa',
+    cientifico: 'Dendrobates pumilio',
+    estado: 'Datos Insuficientes',
+    estadoColor: 'bg-purple-100 text-purple-700',
+    tipo: 'Endémica',
+    desc: 'Indicadora excepcional de la calidad ambiental. Su reaparición en 2022 confirmó la recuperación de los humedales.',
+    emoji: '🐸',
+    color: 'from-lime-50 to-green-50',
+  },
+];
+---
+
+<section id="biodiversidad" class="py-24 md:py-32 bg-forest-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal">
+      <div>
+        <span class="font-body text-forest-600 text-sm font-medium uppercase tracking-widest">Biodiversidad</span>
+        <h2 class="font-display text-4xl md:text-5xl font-black text-stone-900 mt-3 leading-tight">
+          Fauna del ecosistema
+        </h2>
+      </div>
+      <div class="flex gap-4">
+        <div class="text-center bg-white rounded-xl px-4 py-3 shadow-sm">
+          <div class="font-display text-2xl font-black text-forest-600">+240</div>
+          <div class="font-body text-stone-500 text-xs">especies</div>
+        </div>
+        <div class="text-center bg-white rounded-xl px-4 py-3 shadow-sm">
+          <div class="font-display text-2xl font-black text-forest-600">48</div>
+          <div class="font-body text-stone-500 text-xs">endémicas</div>
+        </div>
+        <div class="text-center bg-white rounded-xl px-4 py-3 shadow-sm">
+          <div class="font-display text-2xl font-black text-amber-600">12</div>
+          <div class="font-body text-stone-500 text-xs">amenazadas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Species cards -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {especies.map((sp, i) => (
+        <div class={`reveal reveal-delay-${(i % 3) + 1} group bg-gradient-to-br ${sp.color} rounded-2xl p-6 border border-stone-200/80 hover:shadow-xl transition-all duration-300 hover:-translate-y-1`}>
+          <!-- Icon -->
+          <div class="text-5xl mb-4 group-hover:scale-110 transition-transform inline-block">{sp.emoji}</div>
+          
+          <!-- Status + type badges -->
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class={`font-body text-xs font-semibold px-2.5 py-1 rounded-full ${sp.estadoColor}`}>
+              {sp.estado}
+            </span>
+            <span class="font-body text-xs font-semibold px-2.5 py-1 rounded-full bg-forest-100 text-forest-700">
+              {sp.tipo}
+            </span>
+          </div>
+
+          <!-- Name -->
+          <h3 class="font-display text-xl font-bold text-stone-900 mb-1">{sp.nombre}</h3>
+          <p class="font-body text-stone-500 text-xs italic mb-3">{sp.cientifico}</p>
+          <p class="font-body text-stone-600 text-sm leading-relaxed">{sp.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA ver todas -->
+    <div class="mt-12 text-center reveal">
+      <p class="font-body text-stone-500 text-sm mb-4">Y más de 234 especies adicionales documentadas</p>
+      <a href="#participar" class="inline-flex items-center gap-2 border-2 border-forest-500 text-forest-600 hover:bg-forest-500 hover:text-white font-medium px-6 py-3 rounded-full transition-all">
+        Descargar catálogo completo
+        <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
